@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\M}{\overline{M}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vd}{\operatorname{virtdim}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\pagestyle{empty}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{13pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Rational plane curves with negative\\[4pt] virtual dimension and many real triple points\par}
+\end{center}
+\begin{center}
+\text{Zixuan Ye}\text{ }\text{ }\text{ }\text{ }\text{ }\text{GPT-6.3 Astra}
+\end{center}
+\begin{abstract}
+We construct a polynomially parametrized rational plane curve over $\mathbb Q$ of degree $26180$ with virtual dimension at most $-51$. A second construction gives irreducible rational curves of degree $d$ with $\gg d\log d/\log\log d$ ordinary real triple points along a sequence of degrees. The method separates the sheets of a Chebyshev polynomial by the Chinese remainder theorem and identifies chosen sheets on different fibers.
+\end{abstract}
+\section{The statement being tested}
+We work over $\C$. For an irreducible rational projective plane curve $C$ of degree $d$, write $s=\dim\Stab_{\mathrm{PGL}_3}(C)$. The virtual dimension conjecture in \cite[\S4.1, (10) and (13)]{FLMN} predicts
+\[
+  \vd(C)=3d-9+s-\sum_{p\in\mathrm{Sing}(C)}\M_p\ \geq\ 0.
+\]
+Here $\M_p=\tau^{\rm es}_p-\delta_p\geq0$ is the parametric codimension. We address the formulation for reduced rational projective plane curves in that section. Our examples have multibranch singularities. The conjecture restricted to rational cuspidal curves is outside the scope of these examples.
+
+For an ordinary $h$-fold point with $h\geq 2$ one has $\M_p=h-2$. This follows from the resolution formula in \cite[(7)]{FLMN}, or from the transverse-branch computation in \cite[Example 2.3]{BZ}. Since $s\leq8$, any set $E$ of ordinary multiple points gives
+\begin{equation}
+   \vd(C)\leq 3d-1-\sum_{p\in E}(h_p-2).
+   \label{eq:bound}
+\end{equation}
+\begin{theorem}\label{thm:main}
+There is an irreducible rational plane curve defined over $\mathbb Q$ of degree $26180$ with $\vd(C)\leq-51$. Moreover, $\vd(C)/\deg C$ is unbounded below even when the upper bound in \eqref{eq:bound} uses only ordinary triple points with three real branches.
+\end{theorem}
+\section{Separating the sheets}
+Let $T_j(\cos\theta)=\cos(j\theta)$. Fix pairwise coprime integers $p_1,\ldots,p_k\geq3$, and put
+\[
+ D=\prod_i p_i,\qquad X=T_D(t),\qquad u_i=T_{D/p_i}(t).
+\]
+For $c=\cos\phi$ with $0<\phi<\pi$, the $D$ distinct roots of $X=c$ are
+\[
+ t_r=\cos((\phi+2\pi r)/D),\qquad 0\leq r<D.
+\]
+Indeed, equality of cosines with opposite angles modulo $2\pi$ would force $\phi/\pi$ to be integral. The same description with $p_i$ in place of $D$ applies to $u_i(t_r)$. Hence the residue $r\bmod p_i$ labels its value bijectively.
+\newpage
+The Chinese remainder theorem therefore gives a bijection
+\begin{equation}
+  \{t:X(t)=c\}\ \longrightarrow\ \prod_i\{u:T_{p_i}(u)=c\},\qquad
+  t\longmapsto(u_i(t))_i. \label{eq:fibers}
+\end{equation}
+All roots here are real and simple.
+
+\begin{lemma}\label{lem:separate}
+Choose distinct $c_*,c_1,\ldots,c_k\in(-1,1)$. For each $i$ let $H_i\in\R[u]$ separate all the roots of $T_{p_i}=c$ for $c\in\{c_*,c_1,\ldots,c_k\}\setminus\{c_i\}$. On the fiber $T_{p_i}=c_i$, partition the roots into classes of equal $H_i$-value. Assume $H_i'/T_{p_i}'$ separates the members of each class. For generic real $\lambda_i$ the plane parametrization
+\[
+        (X(t),Y(t)),\qquad Y(t)=\sum_i\lambda_i H_i(u_i(t))
+\]
+is birational onto its image. For every class of size $h\geq2$ on the $i$th fiber it gives $D/p_i$ distinct ordinary real $h$-fold points. All points counted in this way are distinct.
+\end{lemma}
+\begin{proof}
+On the finitely many selected fibers, distinct vectors of $H_i$-values give distinct sums outside a finite union of proper hyperplanes in $\lambda$-space. Also take all $\lambda_i\ne0$. At $c_*$ the $D$ values of $Y$ are distinct. They remain distinct on a general fiber, so $[\C(X,Y):\C(X)]=D=[\C(t):\C(X)]$. The projective image is irreducible and rational of degree $\max(D,\deg Y)$ by pullback of a general line.
+
+At $c_i$, all coordinates except $u_i$ are uniquely recovered from the sum. The other coordinates admit $D/p_i$ choices by \eqref{eq:fibers}. Each class of size $h$ thus gives exactly $h$ preimages at each resulting point. The parameter at infinity maps to the line at infinity. The normalization has accounted for every branch, and $X'\ne0$ there. The slopes are
+\[
+  \frac{Y'}{X'}=\sum_j\lambda_j\frac{H_j'(u_j)}{T_{p_j}'(u_j)}.
+\]
+Only the $i$th summand varies within the class, and its values are distinct.
+\end{proof}
+
+\section{A rational-coefficient example}
+Take $(p_i)=(9,11,14,17)$, $(c_i)=(-1/2,-1/3,1/3,1/2)$ and $c_*=0$. Set
+\[
+ X=T_{23562}(t),\qquad Y=\sum_{i=1}^4 10000^{i-1}(X-c_i)T_{23562/p_i}(t).
+\]
+For $H_i(u)=(T_{p_i}(u)-c_i)u$ the entire $i$th fiber is one class, with slope contribution $u$. On the other fibers $H_i$ is a nonzero scalar times $u$.
+
+The weights work explicitly. For the chosen levels, $\pi/3\leq\phi\leq2\pi/3$. Two distinct roots of $T_p=c$ differ in absolute value by at least
+$2\sin(\pi/p)\sin(\pi/(3p))\geq8/(3p^2)$, by the cosine difference formula. As $|c-c_i|\geq1/6$ when nonzero, the highest differing coordinate contributes a gap of at least $4/(9\cdot17^2)$ after division by its weight. All lower coordinates together contribute at most $2/9999$, which is smaller.
+\newpage
+The maximum degree is $23562+23562/9=26180$, attained uniquely by the first summand in $Y$. The selected points give the following contributions.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Multiplicity $p_i$ & Number of points $D/p_i$ & $(p_i-2)D/p_i$ \\
+\midrule
+9 & 2618 & 18326 \\
+11 & 2142 & 19278 \\
+14 & 1683 & 20196 \\
+17 & 1386 & 20790 \\
+\midrule
+ & & 78590 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation \eqref{eq:bound} gives $\vd(C)\leq3\cdot26180-1-78590=-51$. No information about the remaining singularities is needed.
+\section{Ordinary real triple points alone}
+Take distinct primes $p_i\geq7$ and distinct algebraic levels in $(-1,1)$. For each $p=p_i$ choose $\lfloor p/3\rfloor$ disjoint triples among the roots of $T_p=c_i$, leaving at least one singleton $b$. Prescribe a common value on each triple and an independent value on each singleton. Interpolate by the polynomial $H_i$ of degree at most $p-1$. We verify the hypotheses of Lemma~\ref{lem:separate} for generic choices of these values.
+
+Changing only the value at $b$ adds a multiple of
+\[
+    L_b(u)=\frac{T_p(u)-c_i}{(u-b)T_p'(b)}.
+\]
+On any of the other selected fibers this takes distinct values at all roots, since the numerator is a fixed nonzero constant. On the original fiber, for $a\ne b$,
+\[
+    \frac{L_b'(a)}{T_p'(a)}=\frac{1}{(a-b)T_p'(b)}.
+\]
+These numbers separate every pair in each triple. Thus every forbidden equality is a proper linear condition, and we can avoid them all while keeping the prescribed classes distinct.
+
+Here $\deg Y<D$ and the image has degree $D$. The number of selected ordinary real triple points is
+\[
+     D\sum_{i=1}^k\frac{\lfloor p_i/3\rfloor}{p_i}.
+\]
+The sum tends to infinity with $k$. Taking consecutive primes starting at $7$ gives $\log D\sim k\log k$ by the prime number theorem. This proves Theorem~\ref{thm:main}. For example, the first ten such primes give $D=10141675450907$ and $30979895476605$ selected triple points.\hfill$\square$
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{FLMN} J. Fern\'andez de Bobadilla, I. Luengo, A. Melle-Hern\'andez, A. N\'emethi, \emph{On rational cuspidal curves, open surfaces and local singularities}, \href{https://arxiv.org/abs/math/0604421}{arXiv:math/0604421}, 2006.
+\bibitem{BZ} M. Borodzik and H. \.Zo\l{}\k{a}dek, \emph{Complex algebraic plane curves via Poincar\'e--Hopf formula. III. Codimension bounds}, J. Math. Kyoto Univ. \textbf{48} (2008), 529--570.
+\end{thebibliography}
+\endgroup
+\end{document}
